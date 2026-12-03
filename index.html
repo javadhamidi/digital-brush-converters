@@ -7,130 +7,107 @@
   <meta name="description" content="Move brushes between Procreate, Clip Studio Paint and Krita, and bring Photoshop brushes into Krita, right in your browser.">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="vendor/jszip/3.10.1/jszip.min.js"></script>
 </head>
-<body class="to-krita">
-  <div class="wrap">
-    <header>
-      <p class="kicker"><span class="c-procreate">Procreate</span> · <span class="c-csp">Clip Studio Paint</span> · <span class="c-krita">Krita</span> · <span class="c-photoshop">Photoshop</span></p>
-      <h1>Move your brushes between painting apps</h1>
-      <p class="subtitle">Convert brushes between any two of Procreate, Clip Studio Paint and Krita, and bring Photoshop brushes into Krita. Drop in a brush file and get one the other app can import: tips, textures, pressure curves and all. Everything happens in your browser, and your files never leave your computer.</p>
-    </header>
+<body data-from="procreate" data-to="krita">
+<div class="app">
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-    <nav class="routes" aria-label="Converters">
-      <section class="route-group" aria-labelledby="from-csp">
-        <h2 id="from-csp"><span class="from">From</span> <span class="c-csp">Clip Studio Paint</span></h2>
-        <div class="route-pair">
-        <a class="route to-krita" href="tools/csp-to-krita/">
-          <span class="route-line">
-            <span class="fmt csp"><span class="app">Clip Studio Paint</span> <code>.sut</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt krita"><span class="app">Krita</span> <code>.bundle</code></span>
-          </span>
-          <span class="route-title">To Krita <span class="tag ok">tested in Krita 5.3 &amp; 6.0</span></span>
-          <span class="route-desc">One brush, a folder or a whole <code>.zip</code> pack becomes a single Krita bundle. Full-resolution tips and paper textures, pressure curves, spacing, rotation, scatter and dual brushes all carry over.</span>
-          <span class="route-go">Convert to Krita →</span>
-        </a>
-        <a class="route to-procreate" href="tools/csp-to-procreate/">
-          <span class="route-line">
-            <span class="fmt csp"><span class="app">Clip Studio Paint</span> <code>.sut</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt procreate"><span class="app">Procreate</span> <code>.brush</code></span>
-          </span>
-          <span class="route-title">To Procreate</span>
-          <span class="route-desc">Full-resolution Shape and Grain images, size and opacity pressure, spacing and rotation, packed into a <code>.brush</code> you can AirDrop to your iPad.</span>
-          <span class="route-go">Convert to Procreate →</span>
-        </a>
-        </div>
-      </section>
-      <section class="route-group" aria-labelledby="from-procreate">
-        <h2 id="from-procreate"><span class="from">From</span> <span class="c-procreate">Procreate</span></h2>
-        <div class="route-pair">
-        <a class="route to-krita" href="tools/procreate-to-krita/">
-          <span class="route-line">
-            <span class="fmt procreate"><span class="app">Procreate</span> <code>.brush / .brushset</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt krita"><span class="app">Krita</span> <code>.bundle</code></span>
-          </span>
-          <span class="route-title">To Krita <span class="tag ok">tested in Krita 5.3 &amp; 6.0</span></span>
-          <span class="route-desc">Brushes and whole <code>.brushset</code>s become one Krita bundle. Shape and Grain images, size and opacity pressure, speed, jitter and rotation carry over.</span>
-          <span class="route-go">Convert to Krita →</span>
-        </a>
-        <a class="route to-csp" href="tools/procreate-to-csp/">
-          <span class="route-line">
-            <span class="fmt procreate"><span class="app">Procreate</span> <code>.brush / .brushset</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt csp"><span class="app">Clip Studio Paint</span> <code>.sut</code></span>
-          </span>
-          <span class="route-title">To Clip Studio Paint <span class="tag exp">experimental</span></span>
-          <span class="route-desc">Writes a <code>.sut</code> from the brush settings and Shape image. Clip Studio's own tip format can't be recreated, so the tip goes in as a plain image, and CSP may not accept the file.</span>
-          <span class="route-go">Convert to Clip Studio Paint →</span>
-        </a>
-        </div>
-      </section>
-      <section class="route-group" aria-labelledby="from-krita">
-        <h2 id="from-krita"><span class="from">From</span> <span class="c-krita">Krita</span></h2>
-        <div class="route-pair">
-        <a class="route to-procreate" href="tools/krita-to-procreate/">
-          <span class="route-line">
-            <span class="fmt krita"><span class="app">Krita</span> <code>.bundle / .kpp</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt procreate"><span class="app">Procreate</span> <code>.brushset</code></span>
-          </span>
-          <span class="route-title">To Procreate</span>
-          <span class="route-desc">A bundle or <code>.kpp</code> presets become a <code>.brushset</code>. Tips (generated, image or animated), textures, pressure and speed curves, rotation and scatter carry over.</span>
-          <span class="route-go">Convert to Procreate →</span>
-        </a>
-        <a class="route to-csp" href="tools/krita-to-csp/">
-          <span class="route-line">
-            <span class="fmt krita"><span class="app">Krita</span> <code>.bundle / .kpp</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt csp"><span class="app">Clip Studio Paint</span> <code>.sut</code></span>
-          </span>
-          <span class="route-title">To Clip Studio Paint <span class="tag exp">experimental</span></span>
-          <span class="route-desc">One <code>.sut</code> per preset, from the same settings and tips. Like the Procreate route, the tip goes in as a plain image, and CSP may not accept the file.</span>
-          <span class="route-go">Convert to Clip Studio Paint →</span>
-        </a>
-        </div>
-      </section>
-      <section class="route-group" aria-labelledby="from-photoshop">
-        <h2 id="from-photoshop"><span class="from">From</span> <span class="c-photoshop">Photoshop</span></h2>
-        <div class="route-pair">
-        <a class="route to-krita" href="tools/photoshop-to-krita/">
-          <span class="route-line">
-            <span class="fmt photoshop"><span class="app">Photoshop</span> <code>.abr</code></span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="fmt krita"><span class="app">Krita</span> <code>.bundle</code></span>
-          </span>
-          <span class="route-title">To Krita <span class="tag ok">tested in Krita 5.3 &amp; 6.0</span></span>
-          <span class="route-desc">Brush files from any Photoshop version, or a <code>.zip</code> pack of them, become one Krita bundle. Tips and textures come across at full resolution, along with size, angle and roundness dynamics, scattering, dual brushes, colour jitter, and the brush folders as tags.</span>
-          <span class="route-go">Convert to Krita →</span>
-        </a>
-        </div>
-      </section>
-    </nav>
-
-    <h2>What's inside each format</h2>
-    <div class="formats">
-      <section class="format procreate">
-        <h3>Procreate <code>.brush</code></h3>
-        <p>A ZIP holding <code>Brush.archive</code>, an Apple binary plist of the brush settings. Next to it sit <code>Shape.png</code> and <code>Grain.png</code>, where white means paint.</p>
-      </section>
-      <section class="format csp">
-        <h3>Clip Studio <code>.sut</code></h3>
-        <p>A SQLite database with one column per setting. Pressure curves are packed into binary "effector" blobs. Tips live in their own encrypted-header layer files.</p>
-      </section>
-      <section class="format krita">
-        <h3>Krita <code>.bundle</code></h3>
-        <p>A ZIP with a checksum manifest. Each preset is a PNG thumbnail with the settings hidden in a text chunk, next to its tips and textures.</p>
-      </section>
-      <section class="format photoshop">
-        <h3>Photoshop <code>.abr</code></h3>
-        <p>Tagged binary sections: the tip images, the patterns, and every preset's settings in Photoshop's own key-value "descriptor" format. Files from Photoshop 6 and earlier are a plain list of tips.</p>
-      </section>
+  <header class="top">
+    <h1 class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="11" cy="16" r="8.5" stroke="#45D3B3" stroke-width="2.5"/><circle cx="21" cy="16" r="8.5" stroke="#B596FF" stroke-width="2.5"/></svg>
+      Brush Converters
+    </h1>
+    <div class="picker">
+      <div class="chips" role="group" aria-labelledby="fromLbl"><span class="lb" id="fromLbl">From</span><span class="chip-row" id="fromChips"></span></div>
+      <button class="swap" id="swap" type="button" aria-label="Swap from and to">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+      </button>
+      <div class="chips" role="group" aria-labelledby="toLbl"><span class="lb" id="toLbl">To</span><span class="chip-row" id="toChips"></span></div>
     </div>
-    <p class="note">The apps paint with different brush engines, so no conversion is exact. Each converter lists the settings it couldn't carry over, so you know what to tweak.</p>
+  </header>
 
-    <footer>Conversions run entirely on this page. Nothing is uploaded.</footer>
-  </div>
+  <main class="ws">
+    <section class="left" aria-label="Your brush files">
+      <div class="drop" id="drop">
+        <span class="drop-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+        </span>
+        <h2 class="drop-title" id="dropTitle">Drop your brushes</h2>
+        <p class="drop-hint" id="dropHint"></p>
+        <div class="drop-pills" id="dropPills"></div>
+        <div class="drop-btns">
+          <button type="button" class="btn-from" id="chooseFiles">Choose files</button>
+          <button type="button" class="btn-quiet" id="chooseFolder">Choose a folder</button>
+        </div>
+        <p class="drop-file" id="dropFile" aria-live="polite"></p>
+        <p class="drop-msg" id="dropMsg" aria-live="polite"></p>
+        <p class="drop-note" id="dropNote" hidden></p>
+        <input type="file" id="fi" multiple hidden>
+        <input type="file" id="fiDir" multiple webkitdirectory hidden>
+      </div>
+
+      <section class="opts-card" id="optsCard" aria-labelledby="optsTitle" hidden>
+        <div class="card-head"><h2 id="optsTitle">Options</h2><span>Optional</span></div>
+        <div class="opts"></div>
+      </section>
+    </section>
+
+    <section class="panel" aria-label="Conversion">
+      <div class="panel-head">
+        <div class="seg" role="tablist" aria-label="Result view">
+          <button type="button" role="tab" id="tab-process" aria-controls="view-process" aria-selected="true">Process</button>
+          <button type="button" role="tab" id="tab-output" aria-controls="view-output" aria-selected="false" tabindex="-1">Output <span class="tab-count" id="outCount"></span></button>
+        </div>
+        <span class="status" id="routeStatus"></span>
+      </div>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <div class="result-main"><div class="result-title"></div><div class="result-detail"></div></div>
+        <div class="result-actions"></div>
+      </div>
+
+      <div class="panel-body" id="panelBody">
+        <div class="view" id="view-process" role="tabpanel" aria-labelledby="tab-process">
+          <div class="about">
+            <h2 class="about-title"><span class="c-from" id="aboutFrom"></span>
+              <svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="to"><path d="M2 8h28"/><path d="m24 2 6 6-6 6"/></svg>
+              <span class="c-to" id="aboutTo"></span></h2>
+            <p class="about-intro" id="aboutIntro"></p>
+            <p class="about-note" id="aboutNote" hidden></p>
+          </div>
+          <ol class="pipeline" id="steps"></ol>
+        </div>
+
+        <div class="view" id="view-output" role="tabpanel" aria-labelledby="tab-output" hidden>
+          <div class="out-empty" id="outEmpty">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+            <span id="outEmptyText">Converted brushes appear here</span>
+          </div>
+          <section class="brushes" id="brushes" aria-labelledby="brushes-h" hidden>
+            <h2 class="sr-only" id="brushes-h">Your brushes</h2>
+            <div class="brush-grid" id="cards"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8EE0A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Runs in your browser. Nothing is uploaded.
+    </span>
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C26A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      Conversions aren't exact. Each result lists what didn't carry over.
+    </span>
+  </footer>
+</div>
+
+<script type="module">
+  import { startApp } from './lib/ui/app.js';
+  startApp();
+</script>
 </body>
 </html>

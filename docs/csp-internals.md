@@ -147,5 +147,5 @@ least certain part.
 | `BrushSizeUnit` | 0 = pixels (all samples). |
 | `AntiAlias` | 0 = off (pixel-art brushes), 1 to 3 = on. |
 | `TextureCompositeMode` | 0 = multiply and 1 = subtract are assumed; other values are unknown. |
-| `TextureForPlot` | Inferred to be "apply texture to each tip" ("plot" is a dab); 0 in every sample, where the texture covers the stroke as a whole. The Krita converter then uses Subtract mode, because Krita textures each dab and Multiply builds back up to solid paint at tight spacing. |
+| `TextureForPlot` | Inferred to be "apply texture to each tip" ("plot" is a dab); 0 in every sample, where the texture covers the stroke as a whole. Krita can only texture each dab, and overlapping dabs build the paint back up, so the Krita converter models how the tip builds up a stroke (spacing, flow, spray, rotation, thickness) and picks Multiply or Subtract, brightness and contrast to match CSP's stroke-wide texture (`dabTexture` in `lib/krita/preset.js`). |
 | `TextureBrightness` / `TextureContrast` | 100 = neutral. |
